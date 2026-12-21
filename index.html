@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo Piccadilly · Próximamente</title>
+  <meta name="description" content="Grupo Piccadilly. Nuestra nueva web estará disponible muy pronto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #14110f;
+      --fg: #f3ede4;
+      --muted: #a89f93;
+      --accent: #c9a35c;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      background: radial-gradient(ellipse at 50% 30%, #2a221b 0%, var(--bg) 70%);
+      color: var(--fg);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    main {
+      animation: fade 1.6s ease-out both;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.8rem, 9vw, 6rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .rule {
+      width: 64px;
+      height: 1px;
+      background: var(--accent);
+      margin: 2.25rem auto;
+    }
+    .soon {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      margin-bottom: 0.75rem;
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 32rem;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    footer {
+      position: absolute;
+      bottom: 1.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Bienvenidos</div>
+    <h1>Grupo Piccadilly</h1>
+    <div class="rule"></div>
+    <div class="soon">Próximamente</div>
+    <p class="lead">Estamos preparando nuestra nueva web. Muy pronto podrás descubrir todo lo que tenemos para ti.</p>
+  </main>
+  <footer>&copy; <span id="y">2026</span> Grupo Piccadilly</footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
