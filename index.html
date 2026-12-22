@@ -4,94 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grupo Piccadilly</title>
-<meta name="description" content="Grupo Piccadilly. Restaurantes de cocina mediterránea en L'Eixample de Barcelona, junto a la Sagrada Familia.">
-<meta name="claude:search" content="Borrador de web para un grupo de restaurantes mediterráneos en el Eixample de Barcelona, junto a la Sagrada Familia. Página única con portada ilustrada, quiénes somos, los restaurantes del grupo, una carta digital por secciones, contacto y un aviso de reservas online próximamente. Estilo de taberna de barrio en terracota, blanco y azul de azulejo.">
+<meta name="description" content="Grupo Piccadilly. Cocina mediterránea en L'Eixample de Barcelona, junto a la Sagrada Familia. Tapas, arroces y menús para grupos.">
+<meta name="claude:search" content="Web de un restaurante mediterráneo en el Eixample de Barcelona, junto a la Sagrada Familia. Página única sobre fondo negro con letras blanco roto y doradas: portada con una foto de platos de la casa, quiénes somos, carta digital por secciones, menús para grupos, eventos y contacto con reservas online próximamente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#1b1310);
---ink:light-dark(#2a1c16,#f4ebe3);
---soft:light-dark(#6d5a50,#c2b2a6);
---terra:light-dark(#9c3b22,#7a2c18);
---terra2:light-dark(#b9542f,#94391f);
---sand:light-dark(#f4e6d4,#2a1d17);
---blue:light-dark(#1d5aa6,#7fb0ec);
---line:light-dark(#e6d6c4,#3a2a22);
---sky1:light-dark(#f0a861,#1c2747);
---sky2:light-dark(#f8dcae,#4a3a5c);
---far:light-dark(#c47a4f,#2c2338);
---near:light-dark(#eed6b6,#3b2c2b);
---win:light-dark(#b98a64,#f3c46b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c0b0a;--panel:#161412;--panel2:#1d1a17;--line:#2e2924;--ink:#efe8dc;--soft:#b3a999;--gold:#cfa65a;--gold2:#e2c182}
 *{box-sizing:border-box;min-width:0}
 em,i,cite,address{font-style:normal}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(38px,5.2vw,64px)}
-h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
+h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px;color:var(--gold2)}
 h3{font-size:26px}
 p{margin:0 0 14px;max-width:62ch}
 .band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#14110d;text-decoration:none;font:inherit;font-weight:600;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:var(--gold2)}
+.btn.line{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
+.btn.line:hover{background:var(--gold);color:#14110d}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 
-/* nav */
-header{position:sticky;top:0;z-index:5;background:var(--terra);color:#fff}
+header{position:sticky;top:0;z-index:5;background:rgba(12,11,10,.94);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
-.logo{font-family:Gloock,Georgia,serif;font-size:24px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo{font-family:Gloock,Georgia,serif;font-size:24px;text-decoration:none;margin-right:auto;white-space:nowrap;color:var(--gold2)}
 nav{display:flex;gap:22px;overflow-x:auto}
 nav a{text-decoration:none;font-weight:500;white-space:nowrap;padding:10px 0}
-nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
-header .btn{background:#fff;color:var(--terra)}
-.btn.line{background:transparent;color:inherit;border:1.5px solid currentColor}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav a:hover{color:var(--gold2)}
 @media(max-width:760px){nav{display:none}}
 
-/* hero */
-.hero{background:var(--terra);color:#fff;padding-top:clamp(28px,4vw,56px);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:end}
-.hero .txt{padding-bottom:clamp(36px,5vw,80px)}
-.hero p{font-size:19px;color:#f6dccf;margin-top:20px}
-.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .acts .btn{background:#fff;color:var(--terra)}
-.hero .acts .line{background:transparent;color:#fff}
-.art{border-radius:18px 18px 0 0;overflow:hidden;background:var(--sky1)}
-.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;font-size:15px;color:#f6dccf}
-.facts b{display:block;color:#fff;font-size:17px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:8px}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero p{font-size:19px;color:var(--soft);margin-top:20px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:34px;font-size:15px;color:var(--soft)}
+.facts b{display:block;color:var(--gold2);font-size:17px;font-weight:600}
+.photo{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1080/980;background:var(--panel)}
+.photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* about */
+.about{background:var(--panel)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
 .about .big{font-family:Gloock,Georgia,serif;font-size:clamp(24px,2.6vw,32px);line-height:1.25;max-width:none}
 .points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:8px}
-.points h3{font-size:21px;margin-bottom:6px}
+.points h3{font-size:21px;margin-bottom:6px;color:var(--gold2)}
 .points p{color:var(--soft);margin:0}
 @media(max-width:860px){.about .wrap,.points{grid-template-columns:minmax(0,1fr)}}
 
-/* venues */
-.venues{background:var(--sand)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
-.card{background:var(--bg);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card svg{width:100%;height:auto}
-.card .in{padding:26px 28px 30px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card .meta{color:var(--soft);font-size:15px}
-.card .btn{align-self:flex-start;margin-top:auto}
-@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
-
-/* menu */
-.menu{background:var(--sand)}
 .menu .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:28px}
-.menu .head p{margin:0}
+.menu .head p{margin:0;color:var(--soft)}
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
-.cats a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--bg);text-decoration:none;font-weight:500}
-.cats a:hover{background:var(--terra);color:#fff}
-.paper{background:var(--bg);border-radius:20px;padding:clamp(22px,4vw,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(30px,5vw,80px)}
-.cat h3{display:flex;align-items:center;gap:14px;font-size:30px;padding-bottom:14px;border-bottom:2px solid var(--terra2);margin-bottom:6px}
+.cats a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500}
+.cats a:hover{border-color:var(--gold);color:var(--gold2)}
+.paper{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) clamp(30px,5vw,80px)}
+.cat h3{display:flex;align-items:center;gap:14px;font-size:30px;padding-bottom:14px;border-bottom:1px solid var(--gold);margin-bottom:6px;color:var(--gold2)}
 .cat h3 svg{width:52px;height:52px;flex:none}
 .cat>p{color:var(--soft);font-size:15px;margin:10px 0 4px}
 .dishes{list-style:none;margin:0;padding:0}
@@ -99,60 +69,64 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .dishes li:last-child{border-bottom:0}
 .dishes b{font-weight:600;font-size:18px}
 .dishes span{color:var(--soft)}
-.dishes small{font-size:13px;color:var(--blue);font-weight:600}
+.dishes small{font-size:13px;color:var(--gold);font-weight:600}
 .menu .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:18px}
 .note{font-size:13.5px;color:var(--soft);margin:0}
 @media(max-width:860px){.menu .head,.paper{grid-template-columns:minmax(0,1fr)}}
 
-/* groups */
-.groups{background:var(--blue);color:#fff}
-:root .groups{background:light-dark(#1d5aa6,#173a66)}
-.groups .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
-.groups p{color:#dbe7f7}
-.groups ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.groups li{background:rgba(255,255,255,.1);border-radius:12px;padding:16px 20px}
-.groups li b{display:block;font-size:18px}
-@media(max-width:860px){.groups .wrap{grid-template-columns:minmax(0,1fr)}}
+.groups{background:var(--panel)}
+.groups .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:30px}
+.groups .intro p{color:var(--soft);margin:0}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.offer article{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.offer h3{color:var(--gold2)}
+.offer p{color:var(--soft);margin:0}
+.offer .extra{color:var(--ink);font-weight:600}
+.offer .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:960px){.offer,.groups .intro{grid-template-columns:minmax(0,1fr)}}
 
-/* contact */
+.menus .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:30px}
+.menus .intro p{color:var(--soft);margin:0}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mcard{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.mcard svg{width:48px;height:48px;color:var(--gold)}
+.mcard h3{font-size:28px}
+.price{font-family:Gloock,Georgia,serif;font-size:36px;line-height:1;color:var(--gold2);margin:auto 0 0}
+.mcard:first-child .price{font-family:inherit;font-size:17px;font-weight:600}
+.menus .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 30px;margin-top:26px;padding:22px 26px;border:1px solid var(--gold);border-radius:16px}
+.menus .foot p{margin:0}
+.menus .foot b{color:var(--gold2)}
+@media(max-width:960px){.mgrid,.menus .intro{grid-template-columns:repeat(2,minmax(0,1fr))}.menus .intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px)}
+.contact .wrap>div>p{color:var(--soft)}
 dl{margin:24px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}
-dt{color:var(--soft)}dd{margin:0;font-weight:500}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--sand);padding:clamp(20px,3vw,34px);border-radius:16px}
-label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
-label.full,.chk,form .btn,.msg{grid-column:1/-1}
-input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:46px}
-textarea{min-height:110px;resize:vertical}
-.chk{display:flex;gap:10px;align-items:center;font-weight:400}
-.chk input{min-height:0;width:20px;height:20px}
-.soon{background:var(--sand);padding:clamp(24px,4vw,48px);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.soon .big{font-family:Gloock,Georgia,serif;font-size:clamp(40px,5vw,60px);line-height:1.05;color:var(--terra2);margin:0}
-.soon .btn{background:var(--terra);color:#fff}
-.msg{font-size:15px;color:var(--terra2);min-height:1em;margin:0}
+dt{color:var(--gold)}dd{margin:0;font-weight:500}
+.soon{background:var(--panel);border:1px solid var(--line);padding:clamp(24px,4vw,48px);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.soon p{color:var(--soft)}
+.soon .big{font-family:Gloock,Georgia,serif;font-size:clamp(40px,5vw,60px);line-height:1.05;color:var(--gold2);margin:0}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 
-footer{background:var(--terra);color:#f6dccf;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-start}
-footer .logo{color:#fff;font-size:30px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-start}
+footer .wrap>div{margin-right:auto}
+footer .logo{font-size:30px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer a{text-decoration:none}footer a:hover{text-decoration:underline}
-.draft{background:var(--ink);color:var(--bg);font-size:13.5px;text-align:center;padding:8px 16px}
+footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<div class="draft">Borrador de diseño. Textos de muestra pendientes de revisar con el cliente.</div>
 
 <header>
   <div class="wrap">
     <a class="logo" href="#inicio">Grupo Piccadilly</a>
     <nav aria-label="Principal">
       <a href="#nosotros">Nosotros</a>
-      <a href="#restaurantes">Restaurantes</a>
       <a href="#carta">Carta</a>
       <a href="#grupos">Grupos</a>
+      <a href="#menus">Menús</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="btn" href="#contacto">Reservar</a>
@@ -161,7 +135,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
 <section class="band hero" id="inicio">
   <div class="wrap">
-    <div class="txt">
+    <div>
       <h1>Cocina mediterránea junto a la Sagrada Familia</h1>
       <p>Tapas para compartir, arroces al punto y producto del mar y de la tierra. Abrimos todos los días, de once de la mañana a medianoche.</p>
       <div class="acts">
@@ -173,95 +147,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         <div><b>Lunes a domingo</b>11:00 a 00:00</div>
       </div>
     </div>
-    <div class="art">
-      <svg viewBox="0 0 640 520" role="img" aria-label="Ilustración de una terraza con paella y las torres de la Sagrada Familia al fondo">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
-          <linearGradient id="pan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a72e"/><stop offset="1" stop-color="#c97a1a"/></linearGradient>
-          <clipPath id="tw"><rect x="0" y="0" width="640" height="520"/></clipPath>
-        </defs>
-        <rect width="640" height="520" fill="url(#sky)"/>
-        <circle cx="500" cy="120" r="46" fill="#fff4dc" opacity=".75"/>
-        <!-- Sagrada Familia -->
-        <g fill="var(--far)" clip-path="url(#tw)">
-          <path d="M214 330 L226 150 Q232 128 238 150 L250 330Z"/>
-          <path d="M256 330 L270 120 Q277 96 284 120 L298 330Z"/>
-          <path d="M340 330 L354 112 Q361 88 368 112 L382 330Z"/>
-          <path d="M388 330 L400 146 Q406 124 412 146 L424 330Z"/>
-          <path d="M300 330 L313 52 Q320 28 327 52 L340 330Z"/>
-          <circle cx="320" cy="34" r="7"/>
-          <circle cx="277" cy="98" r="6"/><circle cx="361" cy="90" r="6"/>
-          <circle cx="232" cy="130" r="5"/><circle cx="406" cy="126" r="5"/>
-          <rect x="200" y="300" width="240" height="60"/>
-          <path d="M290 300 Q320 260 350 300Z"/>
-        </g>
-        <g fill="#fff" opacity=".16">
-          <path d="M313 52 L320 34 L322 330 L310 330Z"/>
-          <path d="M270 120 L277 100 L279 330 L267 330Z"/>
-          <path d="M354 112 L361 92 L363 330 L351 330Z"/>
-        </g>
-        <g fill="var(--far)" opacity=".55">
-          <rect x="268" y="170" width="18" height="3"/><rect x="268" y="210" width="18" height="3"/>
-          <rect x="352" y="170" width="18" height="3"/><rect x="352" y="210" width="18" height="3"/>
-        </g>
-        <!-- Eixample buildings -->
-        <g>
-          <path d="M0 290 H150 L176 316 V430 H0Z" fill="var(--near)"/>
-          <path d="M150 290 L176 316 V430 H150Z" fill="#000" opacity=".08"/>
-          <path d="M470 300 L496 276 H640 V430 H470Z" fill="var(--near)"/>
-          <path d="M470 300 L496 276 V430 H470Z" fill="#000" opacity=".08"/>
-          <g fill="var(--win)">
-            <rect x="18" y="310" width="16" height="26" rx="2"/><rect x="58" y="310" width="16" height="26" rx="2"/><rect x="98" y="310" width="16" height="26" rx="2"/>
-            <rect x="18" y="356" width="16" height="26" rx="2"/><rect x="58" y="356" width="16" height="26" rx="2"/><rect x="98" y="356" width="16" height="26" rx="2"/>
-            <rect x="516" y="296" width="16" height="26" rx="2"/><rect x="556" y="296" width="16" height="26" rx="2"/><rect x="596" y="296" width="16" height="26" rx="2"/>
-            <rect x="516" y="342" width="16" height="26" rx="2"/><rect x="556" y="342" width="16" height="26" rx="2"/><rect x="596" y="342" width="16" height="26" rx="2"/>
-          </g>
-          <g stroke="#6b4a36" stroke-width="2" opacity=".5">
-            <path d="M12 338 H40 M52 338 H80 M92 338 H120"/><path d="M510 324 H538 M550 324 H578 M590 324 H618"/>
-          </g>
-        </g>
-        <!-- awning -->
-        <g>
-          <rect x="0" y="0" width="640" height="34" fill="#7a2c18"/>
-          <g>
-            <path d="M0 34 H640 V66 H0Z" fill="#fff"/>
-            <path d="M0 34h40v32H0zM80 34h40v32H80zM160 34h40v32h-40zM240 34h40v32h-40zM320 34h40v32h-40zM400 34h40v32h-40zM480 34h40v32h-40zM560 34h40v32h-40z" fill="#b9542f"/>
-            <path d="M0 66 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 q20 14 40 0 V66Z" fill="#b9542f"/>
-          </g>
-          <text x="320" y="24" text-anchor="middle" fill="#fff" font-family="Gloock, Georgia, serif" font-size="19" letter-spacing="1">Picca-Dilly Alta Taverna</text>
-        </g>
-        <!-- table -->
-        <path d="M0 420 H640 V520 H0Z" fill="#1d5aa6"/>
-        <g fill="#fff" opacity=".9">
-          <path d="M0 420h40v25H0zM80 420h40v25H80zM160 420h40v25h-40zM240 420h40v25h-40zM320 420h40v25h-40zM400 420h40v25h-40zM480 420h40v25h-40zM560 420h40v25h-40z"/>
-          <path d="M40 445h40v25H40zM120 445h40v25h-40zM200 445h40v25h-40zM280 445h40v25h-40zM360 445h40v25h-40zM440 445h40v25h-40zM520 445h40v25h-40zM600 445h40v25h-40z"/>
-          <path d="M0 470h40v25H0zM80 470h40v25H80zM160 470h40v25h-40zM240 470h40v25h-40zM320 470h40v25h-40zM400 470h40v25h-40zM480 470h40v25h-40zM560 470h40v25h-40z"/>
-          <path d="M40 495h40v25H40zM120 495h40v25h-40zM200 495h40v25h-40zM280 495h40v25h-40zM360 495h40v25h-40zM440 495h40v25h-40zM520 495h40v25h-40zM600 495h40v25h-40z"/>
-        </g>
-        <!-- paella -->
-        <ellipse cx="300" cy="470" rx="170" ry="40" fill="#000" opacity=".22"/>
-        <path d="M118 436 L88 428" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round"/>
-        <path d="M482 436 L512 428" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round"/>
-        <ellipse cx="300" cy="440" rx="182" ry="46" fill="#3a3a3a"/>
-        <ellipse cx="300" cy="436" rx="170" ry="40" fill="url(#pan)"/>
-        <ellipse cx="300" cy="432" rx="150" ry="30" fill="#f0bb45" opacity=".55"/>
-        <g fill="#c4381e">
-          <ellipse cx="220" cy="430" rx="16" ry="7"/><ellipse cx="300" cy="420" rx="16" ry="7"/><ellipse cx="380" cy="432" rx="16" ry="7"/><ellipse cx="260" cy="452" rx="16" ry="7"/><ellipse cx="345" cy="453" rx="16" ry="7"/>
-        </g>
-        <g fill="#2e2a3a">
-          <ellipse cx="180" cy="444" rx="13" ry="6"/><ellipse cx="420" cy="446" rx="13" ry="6"/><ellipse cx="340" cy="412" rx="13" ry="6"/>
-        </g>
-        <g fill="#5f8f3a"><circle cx="245" cy="418" r="4"/><circle cx="330" cy="440" r="4"/><circle cx="395" cy="417" r="4"/><circle cx="205" cy="452" r="4"/></g>
-        <path d="M270 404 a22 14 0 0 1 44 0Z" fill="#f4dd4e"/><path d="M276 404 a16 9 0 0 1 32 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
-        <!-- glass and bread -->
-        <path d="M540 360 h40 l-6 72 h-28Z" fill="#fff" opacity=".35"/>
-        <path d="M544 380 h32 l-4 52 h-24Z" fill="#7a1f24"/>
-        <path d="M540 360 h6 l-2 72h-2Z" fill="#fff" opacity=".6"/>
-        <ellipse cx="560" cy="434" rx="22" ry="5" fill="#000" opacity=".2"/>
-        <path d="M30 412 q40 -30 90 -6 q8 10 -4 16 q-46 10 -86 0 q-10 -4 0 -10Z" fill="#d9a35b"/>
-        <path d="M50 404 l8 8 M70 398 l8 8 M90 398 l8 8" stroke="#a8702f" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </div>
+    <figure class="photo"><img src="img/portada.jpg" width="1080" height="980" alt="Pulpo a la brasa y carne con verduras a la parrilla servidos en la mesa"></figure>
   </div>
 </section>
 
@@ -280,53 +166,6 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section class="band venues" id="restaurantes">
-  <div class="wrap">
-    <h2>Nuestros restaurantes</h2>
-    <p>Dos casas en el mismo barrio, cada una con su carácter.</p>
-    <div class="cards">
-      <article class="card">
-        <svg viewBox="0 0 600 260" aria-hidden="true">
-          <rect width="600" height="260" fill="#b9542f"/>
-          <g fill="#9c3b22"><circle cx="90" cy="300" r="180"/></g>
-          <ellipse cx="380" cy="190" rx="170" ry="44" fill="#000" opacity=".2"/>
-          <ellipse cx="380" cy="170" rx="170" ry="48" fill="#3a3a3a"/>
-          <ellipse cx="380" cy="166" rx="156" ry="40" fill="#e9a72e"/>
-          <g fill="#c4381e"><ellipse cx="320" cy="160" rx="16" ry="7"/><ellipse cx="400" cy="152" rx="16" ry="7"/><ellipse cx="440" cy="176" rx="16" ry="7"/><ellipse cx="350" cy="182" rx="16" ry="7"/></g>
-          <g fill="#2e2a3a"><ellipse cx="280" cy="174" rx="12" ry="6"/><ellipse cx="490" cy="162" rx="12" ry="6"/></g>
-          <path d="M360 138 a22 14 0 0 1 44 0Z" fill="#f4dd4e"/>
-          <text x="40" y="70" fill="#fff" font-family="Gloock, Georgia, serif" font-size="34">Alta Taverna</text>
-          <text x="40" y="102" fill="#f6dccf" font-family="Instrument Sans, sans-serif" font-size="17">Tapas, arroces y sabores del mar</text>
-        </svg>
-        <div class="in">
-          <h3>Picca-Dilly Alta Taverna</h3>
-          <p>Cocina mediterránea para compartir: bravas, croquetas caseras, pulpo a la brasa y arroces. Para compartir con amigos, en familia o de viaje.</p>
-          <div class="meta">Carrer de la Marina, 237 · 08013 Barcelona<br>Tel. 932 329 955 · 936 675 003</div>
-          <a class="btn" href="#contacto">Reservar aquí</a>
-        </div>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 600 260" aria-hidden="true">
-          <rect width="600" height="260" fill="#3b2a22"/>
-          <g fill="#2a1d17"><rect x="0" y="200" width="600" height="60"/></g>
-          <g fill="#f08a2a" opacity=".9"><path d="M300 210 q-30 -40 0 -90 q10 30 30 40 q20 -30 10 -60 q50 50 10 110Z"/></g>
-          <g fill="#f4c64a"><path d="M310 206 q-14 -24 4 -50 q8 18 18 22 q6 -12 4 -26 q24 30 -2 54Z"/></g>
-          <g stroke="#6f6f6f" stroke-width="5"><path d="M200 196 H440"/><path d="M200 182 H440"/></g>
-          <g fill="#8a3a22"><rect x="240" y="168" width="60" height="16" rx="8"/><rect x="330" y="166" width="70" height="18" rx="9"/></g>
-          <text x="40" y="70" fill="#fff" font-family="Gloock, Georgia, serif" font-size="34">Picasso</text>
-          <text x="40" y="102" fill="#e8d5c6" font-family="Instrument Sans, sans-serif" font-size="17">Cocina casera y carnes a la brasa</text>
-        </svg>
-        <div class="in">
-          <h3>Restaurante Picasso</h3>
-          <p>Un restaurante rústico de tapas, cocina casera y carnes a la brasa.</p>
-          <div class="meta">Dirección y horario en su web</div>
-          <a class="btn line" href="https://picassorestaurante.com/">picassorestaurante.com</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="band menu" id="carta">
   <div class="wrap">
     <div class="head">
@@ -336,7 +175,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     <div class="cats" role="navigation" aria-label="Secciones de la carta"><a href="#tapas">Tapas</a><a href="#arroces">Arroces</a><a href="#mar">Del mar</a><a href="#tierra">De la tierra</a><a href="#postres">Postres</a><a href="#bodega">Bodega</a></div>
     <div class="paper">
       <div class="cat" id="tapas">
-        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f4e6d4"/><ellipse cx="28" cy="36" rx="20" ry="7" fill="#fff" stroke="#e6d6c4"/><g fill="#c98a3a"><rect x="12" y="24" width="14" height="10" rx="5"/><rect x="24" y="20" width="14" height="10" rx="5"/><rect x="30" y="27" width="14" height="10" rx="5"/></g><g fill="#e0ad62"><rect x="14" y="25" width="8" height="3" rx="1.5"/><rect x="26" y="21" width="8" height="3" rx="1.5"/></g></svg>Tapas</h3>
+        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#221e1a"/><ellipse cx="28" cy="36" rx="20" ry="7" fill="#efe8dc" stroke="#3a342d"/><g fill="#c98a3a"><rect x="12" y="24" width="14" height="10" rx="5"/><rect x="24" y="20" width="14" height="10" rx="5"/><rect x="30" y="27" width="14" height="10" rx="5"/></g><g fill="#e0ad62"><rect x="14" y="25" width="8" height="3" rx="1.5"/><rect x="26" y="21" width="8" height="3" rx="1.5"/></g></svg>Tapas</h3>
         <p>Para el centro de la mesa. Se piden varias y se comparten.</p>
         <ul class="dishes">
           <li><b>Patatas bravas de la casa</b><span>Con alioli y nuestra salsa brava</span></li>
@@ -347,7 +186,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         </ul>
       </div>
       <div class="cat" id="arroces">
-        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f4e6d4"/><path d="M6 30 h6 M44 30 h6" stroke="#3a3a3a" stroke-width="4" stroke-linecap="round"/><ellipse cx="28" cy="31" rx="18" ry="9" fill="#3a3a3a"/><ellipse cx="28" cy="30" rx="16" ry="7.5" fill="#e9a72e"/><g fill="#c4381e"><ellipse cx="22" cy="29" rx="4" ry="2"/><ellipse cx="33" cy="32" rx="4" ry="2"/></g><ellipse cx="30" cy="27" rx="3" ry="1.6" fill="#2e2a3a"/><path d="M19 33 a4 2.5 0 0 1 8 0Z" fill="#f4dd4e"/></svg>Arroces</h3>
+        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#221e1a"/><path d="M6 30 h6 M44 30 h6" stroke="#3a3a3a" stroke-width="4" stroke-linecap="round"/><ellipse cx="28" cy="31" rx="18" ry="9" fill="#3a3a3a"/><ellipse cx="28" cy="30" rx="16" ry="7.5" fill="#e9a72e"/><g fill="#c4381e"><ellipse cx="22" cy="29" rx="4" ry="2"/><ellipse cx="33" cy="32" rx="4" ry="2"/></g><ellipse cx="30" cy="27" rx="3" ry="1.6" fill="#2e2a3a"/><path d="M19 33 a4 2.5 0 0 1 8 0Z" fill="#f4dd4e"/></svg>Arroces</h3>
         <p>Los hacemos al momento. Cuenta unos veinte minutos desde que los pides.</p>
         <ul class="dishes">
           <li><b>Paella de marisco</b><span>Gamba roja, mejillón, almeja y sepia</span><small>Mínimo dos personas</small></li>
@@ -357,7 +196,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         </ul>
       </div>
       <div class="cat" id="mar">
-        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#dbe7f7"/><path d="M10 28 q14 -14 30 0 q-16 14 -30 0Z" fill="#1d5aa6"/><path d="M38 28 l10 -8 v16Z" fill="#1d5aa6"/><path d="M12 28 q13 -9 26 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/><circle cx="17" cy="26" r="2" fill="#fff"/></svg>Del mar</h3>
+        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#221e1a"/><path d="M10 28 q14 -14 30 0 q-16 14 -30 0Z" fill="#1d5aa6"/><path d="M38 28 l10 -8 v16Z" fill="#1d5aa6"/><path d="M12 28 q13 -9 26 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/><circle cx="17" cy="26" r="2" fill="#fff"/></svg>Del mar</h3>
         <p>Pescado y marisco según lo que llega del mercado.</p>
         <ul class="dishes">
           <li><b>Pulpo a la brasa</b><span>Sobre parmentier y pimentón de la Vera</span></li>
@@ -367,7 +206,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         </ul>
       </div>
       <div class="cat" id="tierra">
-        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f4e6d4"/><path d="M14 22 q4 -10 18 -6 q12 4 8 16 q-4 10 -16 8 q-12 -2 -10 -18Z" fill="#9c3b22"/><path d="M18 24 q6 -6 14 -3" fill="none" stroke="#f6dccf" stroke-width="2.5" stroke-linecap="round"/><g stroke="#3a3a3a" stroke-width="2" opacity=".5"><path d="M20 30 l12 -8 M22 36 l14 -9"/></g></svg>De la tierra</h3>
+        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#221e1a"/><path d="M14 22 q4 -10 18 -6 q12 4 8 16 q-4 10 -16 8 q-12 -2 -10 -18Z" fill="#9c3b22"/><path d="M18 24 q6 -6 14 -3" fill="none" stroke="#f6dccf" stroke-width="2.5" stroke-linecap="round"/><g stroke="#3a3a3a" stroke-width="2" opacity=".5"><path d="M20 30 l12 -8 M22 36 l14 -9"/></g></svg>De la tierra</h3>
         <p>Carnes a la brasa y platos de siempre.</p>
         <ul class="dishes">
           <li><b>Entrecot de ternera</b><span>A la brasa, con patatas y pimientos</span></li>
@@ -377,7 +216,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         </ul>
       </div>
       <div class="cat" id="postres">
-        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f4e6d4"/><path d="M10 26 h36 l-4 14 h-28Z" fill="#b9542f"/><ellipse cx="28" cy="26" rx="18" ry="5" fill="#c98a3a"/><ellipse cx="28" cy="25.5" rx="14" ry="3.6" fill="#a8641e"/><path d="M14 30 h28" stroke="#fff" stroke-width="1.5" opacity=".4"/></svg>Postres</h3>
+        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#221e1a"/><path d="M10 26 h36 l-4 14 h-28Z" fill="#b9542f"/><ellipse cx="28" cy="26" rx="18" ry="5" fill="#c98a3a"/><ellipse cx="28" cy="25.5" rx="14" ry="3.6" fill="#a8641e"/><path d="M14 30 h28" stroke="#fff" stroke-width="1.5" opacity=".4"/></svg>Postres</h3>
         <p>Hechos en casa.</p>
         <ul class="dishes">
           <li><b>Crema catalana</b><span>Quemada al momento</span></li>
@@ -386,7 +225,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         </ul>
       </div>
       <div class="cat" id="bodega">
-        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#f4e6d4"/><path d="M19 12 h18 q2 14 -9 18 q-11 -4 -9 -18Z" fill="#fff" stroke="#c2b2a6"/><path d="M20 19 h16 q-1 9 -8 11 q-7 -2 -8 -11Z" fill="#7a1f24"/><path d="M28 30 v12 M21 44 h14" stroke="#c2b2a6" stroke-width="2.5" stroke-linecap="round"/></svg>Bodega</h3>
+        <h3><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#221e1a"/><path d="M19 12 h18 q2 14 -9 18 q-11 -4 -9 -18Z" fill="#fff" stroke="#c2b2a6"/><path d="M20 19 h16 q-1 9 -8 11 q-7 -2 -8 -11Z" fill="#7a1f24"/><path d="M28 30 v12 M21 44 h14" stroke="#c2b2a6" stroke-width="2.5" stroke-linecap="round"/></svg>Bodega</h3>
         <p>Vinos de aquí y de cerca, por copa o por botella.</p>
         <ul class="dishes">
           <li><b>Vino de la casa</b><span>Tinto, blanco o rosado</span></li>
@@ -398,23 +237,56 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     </div>
     <div class="foot">
       <p class="note">Si tienes alguna alergia o intolerancia, díselo al equipo de sala y te contamos qué lleva cada plato.</p>
-      <p class="note">Platos de muestra para el borrador.</p>
+      
     </div>
   </div>
 </section>
 
 <section class="band groups" id="grupos">
   <div class="wrap">
-    <div>
+    <div class="intro">
       <h2>Grupos y celebraciones</h2>
-      <p>Comidas de empresa, cumpleaños, grupos de viaje después de la visita al templo. Preparamos menús cerrados y reservamos zona para vosotros.</p>
-      <a class="btn" style="background:#fff;color:#1d5aa6;margin-top:10px" href="#contacto">Pedir presupuesto</a>
+      <p>Comidas de empresa, cumpleaños o grupos de viaje después de la visita al templo. Preparamos menús cerrados y reservamos zona para vosotros.</p>
     </div>
-    <ul>
-      <li><b>Menú de grupo</b>Entrantes para compartir, arroz o principal y postre</li>
-      <li><b>Grupos turísticos</b>Horarios flexibles y servicio rápido para guías</li>
-      <li><b>Eventos privados</b>Comedor reservado para celebraciones</li>
-    </ul>
+    <div class="offer">
+      <article>
+        <h3>Menús para grupos</h3>
+        <p>Entrantes para compartir, arroz o principal y postre.</p>
+        <p class="extra">Barra libre de cerveza o sangría (supl. 5€ pax)</p>
+        <a class="btn" href="#menus">Ver menús</a>
+      </article>
+      <article>
+        <h3>Grupos turísticos</h3>
+        <p>Horarios flexibles y servicio rápido para guías y agencias.</p>
+        <a class="btn line" href="#contacto">Contáctanos para saber más</a>
+      </article>
+      <article>
+        <h3>Eventos privados</h3>
+        <p>Comedor reservado para celebraciones, cenas de empresa y reuniones.</p>
+        <a class="btn line" href="#contacto">Contáctanos para reservar tu espacio</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band menus" id="menus">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Menús para grupos</h2>
+      <p>Menús cerrados pensados para compartir mesa. Pregúntanos qué incluye cada uno y lo adaptamos a tu grupo.</p>
+    </div>
+    <div class="mgrid">
+      <article class="mcard"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="27" rx="17" ry="8"/><path d="M7 27h-4M41 27h4"/><path d="M14 26c2-2 5-2 7 0M26 24c2-2 5-2 7 0"/><path d="M20 30c2-1 4-1 6 0"/></svg><h3>Menú arrocero</h3><p class="price">Consultar precio</p></article>
+      <article class="mcard"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 42 40H6Z"/><path d="M10 33c9 3 19 3 28 0"/><circle cx="20" cy="24" r="2.5"/><circle cx="28" cy="30" r="2.5"/><circle cx="25" cy="17" r="2"/></svg><h3>Menú italiano</h3><p class="price">19,90 €</p></article>
+      <article class="mcard"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22c0-8 7-12 16-12s16 4 16 12Z"/><path d="M7 27h34"/><path d="M8 31c4 2 6-2 10 0s6-2 10 0 6-2 10 0"/><path d="M9 35h30a0 0 0 0 1 0 0 4 4 0 0 1-4 4H13a4 4 0 0 1-4-4Z"/><path d="M18 15h.01M24 14h.01M30 15h.01"/></svg><h3>Menú burger de autor</h3><p class="price">19,90 €</p></article>
+      <article class="mcard"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38C10 20 22 10 40 8c-2 18-12 30-30 30Z"/><path d="M10 38 30 18"/><path d="M20 28h-6M26 22v-6"/></svg><h3>Menú veggi</h3><p class="price">14,90 €</p></article>
+      <article class="mcard"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18c4-9 18-10 25-3s6 19-4 23-20 1-23-6 0-10 2-14Z"/><path d="M17 20c4-5 12-5 15 0"/><circle cx="26" cy="28" r="3"/></svg><h3>Menú carnívoro</h3><p class="price">29,90 €</p></article>
+      <article class="mcard"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24c8-10 22-10 30 0-8 10-22 10-30 0Z"/><path d="M36 24l8-7v14Z"/><circle cx="14" cy="22" r="1.5"/><path d="M22 18c2 4 2 8 0 12"/></svg><h3>Menú del mar</h3><p class="price">29,90 €</p></article>
+    </div>
+    <div class="foot">
+      <p><b>Barra libre de cerveza o sangría</b> con cualquier menú, suplemento de 5€ por persona.</p>
+      <a class="btn" href="#contacto">Reservar para un grupo</a>
+    </div>
   </div>
 </section>
 
@@ -443,13 +315,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   <div class="wrap">
     <div>
       <a class="logo" href="#inicio">Grupo Piccadilly</a>
-      <p style="margin-top:10px">Restaurantes en L'Eixample, Barcelona</p>
+      <p style="margin-top:10px">Cocina mediterránea en L'Eixample, Barcelona</p>
     </div>
-    <ul>
-      <li><a href="#restaurantes">Picca-Dilly Alta Taverna</a></li>
-      <li><a href="https://picassorestaurante.com/">Restaurante Picasso</a></li>
-      <li><a href="https://picassorestaurante.com/work/">Trabaja con nosotros</a></li>
-    </ul>
     <ul>
       <li><a href="https://www.instagram.com/piccadilly.alta.taverna/">Instagram</a></li>
       <li><a href="https://www.facebook.com/PiccadillyAltaTaverna">Facebook</a></li>
